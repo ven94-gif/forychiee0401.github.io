@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Letter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Floating Orbs -->
+    <div class="floating-orb orb-1"></div>
+    <div class="floating-orb orb-2"></div>
+    <div class="floating-orb orb-3"></div>
+    
+    <!-- Rain Container -->
+    <div class="rain-container" id="rainContainer"></div>
+    
+    <!-- Sparkle Container -->
+    <div class="sparkle-container" id="sparkleContainer"></div>
+    
+    <!-- Music Player -->
+    <div class="music-player" id="musicPlayer">
+        <button class="music-toggle" id="musicToggle" title="Toggle Music">
+            <span class="music-icon">🎵</span>
+            <span class="pause-icon" style="display:none;">⏸</span>
+        </button>
+        <div class="music-info" id="musicInfo">
+            <div class="track-name">Romantic Melody</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+        <div class="volume-control">
+            <span class="volume-icon" id="volumeIcon">🔊</span>
+            <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="30">
+        </div>
+    </div>
+    
+    <!-- Memories Gallery Trigger -->
+    <button class="memories-btn" id="memoriesBtn" title="View Our Memories">
+        <span class="memories-icon">📷</span>
+        <span class="memories-text">Our Memories</span>
+    </button>
+    
+    <!-- Memories Gallery Modal -->
+    <div class="memories-modal" id="memoriesModal">
+        <div class="memories-content">
+            <div class="memories-header">
+                <h2>💖memories💖</h2>
+                <button class="memories-close" id="memoriesClose" title="Close">✕</button>
+            </div>
+            <div class="memories-gallery" id="memoriesGallery">
+                <!-- Memory cards will be generated here -->
+            </div>
+            <div class="memories-footer">
+                <p>Every moment with you is a treasure ❤️</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Love Quotes Panel -->
+    <div class="love-quotes" id="loveQuotes">
+        <p class="quote-text" id="quoteText">The best thing to hold onto in life is each other.</p>
+        <p class="quote-author" id="quoteAuthor">- Audrey Hepburn</p>
+    </div>
+    
+    <!-- Progress Screen -->
+    <div class="progress-screen" id="progressScreen">
+        <div class="progress-content">
+            <div class="progress-spinner"></div>
+            <p class="progress-text" id="progressText">Opening letter...</p>
+        </div>
+    </div>
+    
+    <!-- Audio Elements -->
+    <audio id="bgMusic1" loop preload="auto" crossorigin="anonymous">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="bgMusic2" loop preload="auto" crossorigin="anonymous">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="bgMusic3" loop preload="auto" crossorigin="anonymous">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="successSound" preload="auto">
+        <source src="https://assets.mixkit.co/sfx/preview/mixkit-magic-sparkles-3111.mp3" type="audio/mpeg">
+    </audio>
+    
+    <div class="background-pics">
+        <svg class="heart-icon" viewBox="0 0 80 80" alt="Heart"><path d="M40 70C40 70 5 45 5 25C5 12 12 5 25 5C32 5 40 12 40 20C40 12 48 5 55 5C68 5 75 12 75 25C75 45 40 70 40 70Z" fill="#ff6b6b"/></svg>
+        <svg class="heart-icon" viewBox="0 0 80 80" alt="Heart"><path d="M40 70C40 70 5 45 5 25C5 12 12 5 25 5C32 5 40 12 40 20C40 12 48 5 55 5C68 5 75 12 75 25C75 45 40 70 40 70Z" fill="#ff6b6b"/></svg>
+        <svg class="heart-icon" viewBox="0 0 80 80" alt="Heart"><path d="M40 70C40 70 5 45 5 25C5 12 12 5 25 5C32 5 40 12 40 20C40 12 48 5 55 5C68 5 75 12 75 25C75 45 40 70 40 70Z" fill="#ff6b6b"/></svg>
+        <svg class="heart-icon" viewBox="0 0 80 80" alt="Heart"><path d="M40 70C40 70 5 45 5 25C5 12 12 5 25 5C32 5 40 12 40 20C40 12 48 5 55 5C68 5 75 12 75 25C75 45 40 70 40 70Z" fill="#ff6b6b"/></svg>
+        <svg class="heart-icon" viewBox="0 0 80 80" alt="Heart"><path d="M40 70C40 70 5 45 5 25C5 12 12 5 25 5C32 5 40 12 40 20C40 12 48 5 55 5C68 5 75 12 75 25C75 45 40 70 40 70Z" fill="#ff6b6b"/></svg>
+        <svg class="heart-icon" viewBox="0 0 80 80" alt="Heart"><path d="M40 70C40 70 5 45 5 25C5 12 12 5 25 5C32 5 40 12 40 20C40 12 48 5 55 5C68 5 75 12 75 25C75 45 40 70 40 70Z" fill="#ff6b6b"/></svg>
+        <svg class="heart-icon" viewBox="0 0 80 80" alt="Heart"><path d="M40 70C40 70 5 45 5 25C5 12 12 5 25 5C32 5 40 12 40 20C40 12 48 5 55 5C68 5 75 12 75 25C75 45 40 70 40 70Z" fill="#ff6b6b"/></svg>
+        <svg class="heart-icon" viewBox="0 0 80 80" alt="Heart"><path d="M40 70C40 70 5 45 5 25C5 12 12 5 25 5C32 5 40 12 40 20C40 12 48 5 55 5C68 5 75 12 75 25C75 45 40 70 40 70Z" fill="#ff6b6b"/></svg>
+        <svg class="heart-icon" viewBox="0 0 80 80" alt="Heart"><path d="M40 70C40 70 5 45 5 25C5 12 12 5 25 5C32 5 40 12 40 20C40 12 48 5 55 5C68 5 75 12 75 25C75 45 40 70 40 70Z" fill="#ff6b6b"/></svg>
+        <svg class="heart-icon" viewBox="0 0 80 80" alt="Heart"><path d="M40 70C40 70 5 45 5 25C5 12 12 5 25 5C32 5 40 12 40 20C40 12 48 5 55 5C68 5 75 12 75 25C75 45 40 70 40 70Z" fill="#ff6b6b"/></svg>
+    </div>
+    
+    <div class="container">
+        <!-- Password Overlay -->
+        <div class="password-overlay" id="passwordOverlay">
+            <div class="password-content">
+                <h2>💖 Enter the Password 💖</h2>
+                <input type="password" id="passwordInput" placeholder="Enter password to unlock my heart...">
+                <button id="submitBtn">Unlock ❤️</button>
+                <p id="errorMsg" class="error"></p>
+            </div>
+        </div>
+        
+        <!-- Love Letter -->
+        <div class="letter" id="letter">
+            <div class="letter-header">
+                <h1>happy 1st monthsary</h1>
+                <div class="decorative-flourish"></div>
+            </div>
+            <p>
+               For my babygurl Chie
+            </p>
+            <p>
+               Happy 1st monthsary babe, I Love You So Much, even though we have so many problems, just don't forget the "we fight, we fix, and we stay" I hope one day you will be my last love.
+My shoulders are always here for you if you have problems, I will always be better to deserve you, I may not be your first love, but I promise I will be your unexpected love.
+            </p>
+            <p>
+                You are my everything, and I promise to love you deeply and fiercely, today and always.
+            </p>
+            <p>
+                With all my love,
+            </p>
+            <p>
+                [Ven]
+            </p>
+            <div class="letter-footer">
+                <div class="heart-pulse">
+                    <div class="heart-shape"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
